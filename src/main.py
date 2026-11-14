@@ -7,6 +7,7 @@ from analysis import forward_graph, reverse_packages
 from config import load_config
 from maven import Repository
 from test_repository import direct_test_dependencies
+from visualization import graph_to_ascii, save_graph
 
 ERROR_EXIT = 2
 
@@ -54,12 +55,24 @@ def show_reverse(config, stream, catalog):
         print("(нет)", file=stream)
 
 
+def show_visualization(config, stream):
+    """Save DOT and SVG and print the tree when requested in XML."""
+    graph = forward_graph(config)
+    dot_path, svg_path = save_graph(graph, config.output)
+    print(f"DOT: {dot_path}", file=stream)
+    print(f"SVG: {svg_path}", file=stream)
+    if config.ascii_tree:
+        print(graph_to_ascii(graph), file=stream)
+
+
 def run_mode(args, config, stream):
     """Select an output mode for the loaded configuration."""
     if args.reverse:
         show_reverse(config, stream, args.catalog)
     elif args.direct:
         show_dependencies(config, stream)
+    elif args.visualize:
+        show_visualization(config, stream)
     else:
         show_graph(config, stream)
 
@@ -73,6 +86,8 @@ def main(argv=None):
                        help="показать прямые объявления POM (этап 2)")
     modes.add_argument("--reverse", action="store_true",
                        help="найти пакеты, зависящие от выбранного")
+    modes.add_argument("--visualize", action="store_true",
+                       help="сохранить DOT и SVG и вывести ASCII-дерево")
     parser.add_argument("--catalog", help="JSON-каталог для обратного Maven")
     args = parser.parse_args(argv)
     if args.catalog and not args.reverse:

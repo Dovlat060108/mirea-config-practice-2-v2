@@ -1,0 +1,9 @@
+<config>
+  <package>org.apache.commons:commons-configuration2</package>
+  <repository>https://repo.maven.apache.org/maven2</repository>
+  <test_mode>false</test_mode>
+  <version>2.11.0</version>
+  <output>viz-commons.svg</output>
+  <ascii_tree>true</ascii_tree>
+  <filter></filter>
+</config>
