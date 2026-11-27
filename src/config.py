@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 from urllib.parse import urlsplit
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 FIELDS = (
     "package", "repository", "test_mode", "version", "output",
@@ -80,8 +80,8 @@ def collect_fields(root):
 def read_fields(path):
     """Reject malformed XML, unknown tags, duplicates and missing values."""
     try:
-        root = ET.parse(path).getroot()
-    except (OSError, ET.ParseError) as error:
+        root = element_tree.parse(path).getroot()
+    except (OSError, element_tree.ParseError) as error:
         raise ValueError(f"Не удалось прочитать XML: {error}") from error
     return collect_fields(root)
 
