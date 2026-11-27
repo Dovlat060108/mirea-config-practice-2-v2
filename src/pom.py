@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass, field
 import re
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as element_tree
 
 PROPERTY = re.compile(r"\$\{([^}]+)\}")
 MAX_PROPERTY_EXPANSIONS = 1000
@@ -26,8 +26,8 @@ def expand(value, properties):
 def parse_pom(data):
     """Read a namespaced or plain POM, excluding non-project XML."""
     try:
-        root = ET.fromstring(data)
-    except ET.ParseError as error:
+        root = element_tree.fromstring(data)
+    except element_tree.ParseError as error:
         raise ValueError(f"Некорректный XML POM: {error}") from error
     for element in root.iter():
         element.tag = element.tag.rsplit("}", 1)[-1]
